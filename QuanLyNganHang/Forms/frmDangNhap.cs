@@ -45,6 +45,7 @@ namespace QuanLyNganHang.Forms
                 return;
 
             errors.Clear();
+            lblMessage.ForeColor = System.Drawing.Color.Firebrick;
             bool ok = true;
             if (string.IsNullOrWhiteSpace(txtUser.Text))
             {
@@ -118,19 +119,10 @@ namespace QuanLyNganHang.Forms
                     txtUser.Text = dk.UsernameMoi;
                     txtPassword.Clear();
                     txtPassword.Focus();
+                    lblMessage.ForeColor = System.Drawing.Color.SeaGreen;
                     lblMessage.Text = "Đăng ký thành công. Mời đăng nhập.";
                 }
             }
-        }
-
-        private void frmDangNhap_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblMessage_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

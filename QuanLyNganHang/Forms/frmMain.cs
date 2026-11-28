@@ -19,10 +19,17 @@ namespace QuanLyNganHang.Forms
         public frmMain(TaiKhoan taiKhoan) : this()
         {
             this.taiKhoan = taiKhoan;
+
+            string hoTen = string.IsNullOrWhiteSpace(taiKhoan.HoTen)
+                ? taiKhoan.Username : taiKhoan.HoTen;
+
             lblUser.Text = taiKhoan.Username + " (" + taiKhoan.VaiTro + ")";
             lblDb.Text = "CSDL: " + DatabaseHelper.TenCSDL;
-            lblWelcome.Text = "Xin chào, " + (string.IsNullOrEmpty(taiKhoan.HoTen)
-                ? taiKhoan.Username : taiKhoan.HoTen);
+
+            lblWelcome.Text = "Xin chào, " + hoTen;
+            lblInfo.Text = "Vai trò: " + taiKhoan.VaiTro
+                + "     •     Tài khoản: " + taiKhoan.Username
+                + "     •     Mã TK: " + taiKhoan.MaTaiKhoan;
         }
 
         protected override void OnLoad(EventArgs e)

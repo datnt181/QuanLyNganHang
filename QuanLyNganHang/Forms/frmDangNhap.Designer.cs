@@ -126,6 +126,7 @@ namespace QuanLyNganHang.Forms
             this.lnkDangKy.TabIndex = 8;
             this.lnkDangKy.TabStop = true;
             this.lnkDangKy.Text = "Đăng ký tài khoản";
+            this.lnkDangKy.VisitedLinkColor = System.Drawing.Color.DarkMagenta;
             this.lnkDangKy.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkDangKy_LinkClicked);
             // 
             // lblMessage
@@ -135,7 +136,6 @@ namespace QuanLyNganHang.Forms
             this.lblMessage.Name = "lblMessage";
             this.lblMessage.Size = new System.Drawing.Size(400, 50);
             this.lblMessage.TabIndex = 9;
-            this.lblMessage.Click += new System.EventHandler(this.lblMessage_Click);
             // 
             // errors
             // 
@@ -168,7 +168,6 @@ namespace QuanLyNganHang.Forms
             this.Name = "frmDangNhap";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Đăng nhập";
-            this.Load += new System.EventHandler(this.frmDangNhap_Load);
             this.Shown += new System.EventHandler(this.frmDangNhap_Shown);
             ((System.ComponentModel.ISupportInitialize)(this.errors)).EndInit();
             this.ResumeLayout(false);
