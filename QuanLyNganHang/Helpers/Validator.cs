@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-namespace ThuVienMini.Helpers
+namespace QuanLyNganHang.Helpers
 {
     /// <summary>Chuan hoa va kiem tra rang buoc dung chung cho cac form.</summary>
     public static class Validator
@@ -26,17 +26,6 @@ namespace ThuVienMini.Helpers
             }
 
             return string.Join(" ", tu);
-        }
-
-        public static bool MaSachHopLe(string maSach)
-        {
-            return maSach != null && Regex.IsMatch(maSach, "^S[0-9]{3}$");
-        }
-
-        /// <summary>Dung 8 chu so (kiem tra bang char.IsDigit).</summary>
-        public static bool MaTheHopLe(string maThe)
-        {
-            return maThe != null && maThe.Length == 8 && maThe.All(char.IsDigit);
         }
 
         public static bool UsernameHopLe(string username)
@@ -70,18 +59,6 @@ namespace ThuVienMini.Helpers
             string tenMien = email.Substring(at + 1);
             int cham = tenMien.IndexOf('.');
             return cham > 0 && cham < tenMien.Length - 1;
-        }
-
-        /// <summary>So ngay tre = Max(0, (NgayTra - HanTra).Days).</summary>
-        public static int SoNgayTre(DateTime hanTra, DateTime ngayTra)
-        {
-            return Math.Max(0, (ngayTra.Date - hanTra.Date).Days);
-        }
-
-        /// <summary>Phat 5.000 d/ngay, toi da 200.000 d.</summary>
-        public static decimal TienPhat(DateTime hanTra, DateTime ngayTra)
-        {
-            return Math.Min(200000m, SoNgayTre(hanTra, ngayTra) * 5000m);
         }
     }
 }

@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Windows.Forms;
 
-namespace ThuVienMini.Forms
+namespace QuanLyNganHang.Forms
 {
     /// <summary>Ham dinh dang dung chung cho phan code-behind cua cac form.</summary>
     internal static class Ui

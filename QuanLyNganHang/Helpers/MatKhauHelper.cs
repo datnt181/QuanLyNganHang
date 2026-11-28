@@ -2,7 +2,7 @@ using System;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace ThuVienMini.Helpers
+namespace QuanLyNganHang.Helpers
 {
     public static class MatKhauHelper
     {

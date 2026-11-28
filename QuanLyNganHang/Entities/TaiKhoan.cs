@@ -1,7 +1,7 @@
 using System;
 using System.Data;
 
-namespace ThuVienMini.Entities
+namespace QuanLyNganHang.Entities
 {
     /// <summary>Lop thuc the ung voi bang TaiKhoan (khong giu mat khau).</summary>
     public class TaiKhoan

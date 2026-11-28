@@ -3,7 +3,7 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 
-namespace ThuVienMini.DAL
+namespace QuanLyNganHang.DAL
 {
     /// <summary>
     /// Lop tien ich ADO.NET dung chung. Chuoi ket noi lay tu App.config (QLConn),
@@ -30,16 +30,16 @@ namespace ThuVienMini.DAL
                 }
                 catch
                 {
-                    return "QL_ThuVien";
+                    return "QL_NganHang";
                 }
             }
         }
 
-        /// <summary>Thu ket noi luc khoi dong bang SELECT COUNT(*) FROM Sach.</summary>
+        /// <summary>Thu ket noi luc khoi dong bang SELECT COUNT(*) FROM TaiKhoan.</summary>
         public static void KiemTraKetNoi()
         {
             using (SqlConnection conn = GetConnection())
-            using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM Sach", conn))
+            using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM TaiKhoan", conn))
             {
                 conn.Open();
                 cmd.ExecuteScalar();
@@ -131,8 +131,8 @@ namespace ThuVienMini.DAL
                 case 2:
                 case 53:
                 case 4060:
-                    return "Không kết nối được SQL Server hoặc chưa tạo CSDL QL_ThuVien.\n"
-                        + "Hãy chạy script Database/QL_ThuVien.sql và kiểm tra chuỗi kết nối QLConn.";
+                    return "Không kết nối được SQL Server hoặc chưa tạo CSDL QL_NganHang.\n"
+                        + "Hãy chạy script Database/QL_NganHang.sql và kiểm tra chuỗi kết nối QLConn.";
                 default:
                     return "Lỗi SQL Server (" + ex.Number + "): " + ex.Message;
             }

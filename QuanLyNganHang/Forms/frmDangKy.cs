@@ -1,11 +1,11 @@
 using System;
 using System.Data.SqlClient;
 using System.Windows.Forms;
-using ThuVienMini.DAL;
-using ThuVienMini.Entities;
-using ThuVienMini.Helpers;
+using QuanLyNganHang.DAL;
+using QuanLyNganHang.Entities;
+using QuanLyNganHang.Helpers;
 
-namespace ThuVienMini.Forms
+namespace QuanLyNganHang.Forms
 {
     public partial class frmDangKy : Form
     {

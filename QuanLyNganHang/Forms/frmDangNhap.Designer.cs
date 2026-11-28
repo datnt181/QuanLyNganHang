@@ -1,4 +1,4 @@
-namespace ThuVienMini.Forms
+namespace QuanLyNganHang.Forms
 {
     partial class frmDangNhap
     {

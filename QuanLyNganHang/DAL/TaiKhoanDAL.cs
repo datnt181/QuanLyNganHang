@@ -1,9 +1,9 @@
 using System;
 using System.Data;
-using ThuVienMini.Entities;
-using ThuVienMini.Helpers;
+using QuanLyNganHang.Entities;
+using QuanLyNganHang.Helpers;
 
-namespace ThuVienMini.DAL
+namespace QuanLyNganHang.DAL
 {
     public class TaiKhoanDAL
     {

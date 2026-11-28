@@ -1,0 +1,84 @@
+using System;
+using System.ComponentModel;
+using System.Windows.Forms;
+using QuanLyNganHang.DAL;
+using QuanLyNganHang.Entities;
+
+namespace QuanLyNganHang.Forms
+{
+    public partial class frmMain : Form
+    {
+        private TaiKhoan taiKhoan;
+
+        /// <summary>True khi người dùng chọn Đăng xuất (để Program quay lại màn đăng nhập).</summary>
+        public bool DangXuat { get; private set; }
+
+        /// <summary>Hàm dựng không tham số cho trình Designer.</summary>
+        public frmMain() { InitializeComponent(); }
+
+        public frmMain(TaiKhoan taiKhoan) : this()
+        {
+            this.taiKhoan = taiKhoan;
+            lblUser.Text = taiKhoan.Username + " (" + taiKhoan.VaiTro + ")";
+            lblDb.Text = "CSDL: " + DatabaseHelper.TenCSDL;
+            lblWelcome.Text = "Xin chào, " + (string.IsNullOrEmpty(taiKhoan.HoTen)
+                ? taiKhoan.Username : taiKhoan.HoTen);
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime)
+                return;
+
+            lblClock.Text = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+            clock.Start();
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (!DangXuat)
+            {
+                if (MessageBox.Show("Bạn muốn thoát chương trình?", "Xác nhận",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                {
+                    e.Cancel = true;
+                }
+            }
+            base.OnFormClosing(e);
+        }
+
+        private void mnuCascade_Click(object sender, EventArgs e) { LayoutMdi(MdiLayout.Cascade); }
+        private void mnuTileH_Click(object sender, EventArgs e) { LayoutMdi(MdiLayout.TileHorizontal); }
+        private void mnuTileV_Click(object sender, EventArgs e) { LayoutMdi(MdiLayout.TileVertical); }
+
+        private void clock_Tick(object sender, EventArgs e)
+        {
+            lblClock.Text = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+        }
+
+        private void mnuThoat_Click(object sender, EventArgs e) { Close(); }
+
+        private void mnuDangXuat_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Đăng xuất khỏi tài khoản hiện tại?", "Xác nhận",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            DangXuat = true;
+            Close();
+        }
+
+        private void mnuGioiThieu_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(
+                "QUẢN LÝ NGÂN HÀNG\nWindows Forms • MDI • SQL Server (ADO.NET)\n\n"
+                + "Phần khung: đăng nhập, đăng ký và màn hình chính.\n"
+                + "Các nghiệp vụ ngân hàng sẽ được bổ sung sau.\n\n"
+                + "Người dùng: " + taiKhoan.HoTen + " (" + taiKhoan.VaiTro + ")",
+                "Giới thiệu", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }
+}

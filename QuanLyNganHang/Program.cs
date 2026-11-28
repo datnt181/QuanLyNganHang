@@ -1,10 +1,10 @@
 using System;
 using System.Data.SqlClient;
 using System.Windows.Forms;
-using ThuVienMini.DAL;
-using ThuVienMini.Forms;
+using QuanLyNganHang.DAL;
+using QuanLyNganHang.Forms;
 
-namespace ThuVienMini
+namespace QuanLyNganHang
 {
     internal static class Program
     {
@@ -27,7 +27,7 @@ namespace ThuVienMini
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể kết nối CSDL QL_ThuVien.\n\n" + ex.Message,
+                MessageBox.Show("Không thể kết nối CSDL QL_NganHang.\n\n" + ex.Message,
                     "Lỗi kết nối CSDL", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
