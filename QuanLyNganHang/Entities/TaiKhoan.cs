@@ -13,7 +13,11 @@ namespace QuanLyNganHang.Entities
         public bool GioiTinh { get; set; }
         public string Email { get; set; }
 
+        /// <summary>Ma khach hang lien ket (chi co voi vai tro KhachHang).</summary>
+        public string MaKhachHang { get; set; }
+
         public bool LaAdmin { get { return VaiTro == VaiTro.Admin; } }
+        public bool LaKhachHang { get { return VaiTro == VaiTro.KhachHang; } }
 
         public static TaiKhoan FromRow(DataRow row)
         {
@@ -27,7 +31,10 @@ namespace QuanLyNganHang.Entities
                 Username = row["Username"].ToString().Trim(),
                 VaiTro = vaiTro,
                 HoTen = row.Table.Columns.Contains("HoTen")
-                    ? row["HoTen"].ToString() : null
+                    ? row["HoTen"].ToString() : null,
+                MaKhachHang = row.Table.Columns.Contains("MaKhachHang")
+                    && row["MaKhachHang"] != DBNull.Value
+                    ? row["MaKhachHang"].ToString().Trim() : null
             };
         }
     }

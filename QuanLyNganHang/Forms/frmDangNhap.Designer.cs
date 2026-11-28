@@ -12,7 +12,6 @@ namespace QuanLyNganHang.Forms
         private System.Windows.Forms.CheckBox chkHienMatKhau;
         private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.Button btnThoat;
-        private System.Windows.Forms.LinkLabel lnkDangKy;
         private System.Windows.Forms.Label lblMessage;
         private System.Windows.Forms.ErrorProvider errors;
         private System.Windows.Forms.Timer timer;
@@ -37,7 +36,6 @@ namespace QuanLyNganHang.Forms
             this.chkHienMatKhau = new System.Windows.Forms.CheckBox();
             this.btnLogin = new System.Windows.Forms.Button();
             this.btnThoat = new System.Windows.Forms.Button();
-            this.lnkDangKy = new System.Windows.Forms.LinkLabel();
             this.lblMessage = new System.Windows.Forms.Label();
             this.errors = new System.Windows.Forms.ErrorProvider(this.components);
             this.timer = new System.Windows.Forms.Timer(this.components);
@@ -116,21 +114,9 @@ namespace QuanLyNganHang.Forms
             this.btnThoat.TabIndex = 7;
             this.btnThoat.Text = "Thoát";
             this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
-            // 
-            // lnkDangKy
-            // 
-            this.lnkDangKy.AutoSize = true;
-            this.lnkDangKy.Location = new System.Drawing.Point(30, 228);
-            this.lnkDangKy.Name = "lnkDangKy";
-            this.lnkDangKy.Size = new System.Drawing.Size(121, 19);
-            this.lnkDangKy.TabIndex = 8;
-            this.lnkDangKy.TabStop = true;
-            this.lnkDangKy.Text = "Đăng ký tài khoản";
-            this.lnkDangKy.VisitedLinkColor = System.Drawing.Color.DarkMagenta;
-            this.lnkDangKy.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lnkDangKy_LinkClicked);
-            // 
+            //
             // lblMessage
-            // 
+            //
             this.lblMessage.ForeColor = System.Drawing.Color.Firebrick;
             this.lblMessage.Location = new System.Drawing.Point(30, 260);
             this.lblMessage.Name = "lblMessage";
@@ -159,7 +145,6 @@ namespace QuanLyNganHang.Forms
             this.Controls.Add(this.chkHienMatKhau);
             this.Controls.Add(this.btnLogin);
             this.Controls.Add(this.btnThoat);
-            this.Controls.Add(this.lnkDangKy);
             this.Controls.Add(this.lblMessage);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;

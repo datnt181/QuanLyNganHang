@@ -1,5 +1,6 @@
 using System;
 using System.Data.SqlClient;
+using System.Linq;
 using System.Windows.Forms;
 using QuanLyNganHang.DAL;
 using QuanLyNganHang.Entities;
@@ -9,16 +10,22 @@ namespace QuanLyNganHang.Forms
 {
     public partial class frmDangKy : Form
     {
-        private readonly TaiKhoanDAL dal = new TaiKhoanDAL();
-
-        /// <summary>Username vua dang ky thanh cong (de frmDangNhap dien san).</summary>
-        public string UsernameMoi { get; private set; }
+        private readonly TaiKhoanDAL tkDal = new TaiKhoanDAL();
+        private readonly KhachHangDAL khDal = new KhachHangDAL();
 
         public frmDangKy()
         {
             InitializeComponent();
             errors.BlinkStyle = ErrorBlinkStyle.NeverBlink;
             errors.ContainerControl = this;
+
+            cboLoaiTK.Items.Clear();
+            cboLoaiTK.Items.Add("Thanh toán");
+            cboLoaiTK.Items.Add("Tiết kiệm");
+            cboLoaiTK.SelectedIndex = 0;
+
+            dtpNgaySinh.MaxDate = DateTime.Today;
+            dtpNgaySinh.Value = new DateTime(2000, 1, 1);
         }
 
         private void chkHien_CheckedChanged(object sender, EventArgs e)
@@ -40,19 +47,19 @@ namespace QuanLyNganHang.Forms
                 return;
             try
             {
-                errors.SetError(txtUsername, dal.TrungUsername(u) ? "Tên đăng nhập đã tồn tại." : "");
+                errors.SetError(txtUsername, tkDal.TrungUsername(u) ? "Tên đăng nhập đã tồn tại." : "");
             }
-            catch (SqlException) { /* se kiem tra lai khi bam Dang ky */ }
+            catch (SqlException) { }
         }
 
-        private void txtEmail_Leave(object sender, EventArgs e)
+        private void txtCCCD_Leave(object sender, EventArgs e)
         {
-            string email = txtEmail.Text.Trim();
-            if (!Validator.EmailHopLe(email))
+            string c = txtCCCD.Text.Trim();
+            if (!Validator.CccdHopLe(c))
                 return;
             try
             {
-                errors.SetError(txtEmail, dal.TrungEmail(email) ? "Email đã tồn tại." : "");
+                errors.SetError(txtCCCD, khDal.TrungCccd(c) ? "CCCD đã tồn tại." : "");
             }
             catch (SqlException) { }
         }
@@ -68,10 +75,41 @@ namespace QuanLyNganHang.Forms
             errors.Clear();
             txtHoTen.Text = Validator.ChuanHoaTen(txtHoTen.Text);
 
-            string username = txtUsername.Text.Trim();
+            string hoTen = txtHoTen.Text.Trim();
+            string cccd = txtCCCD.Text.Trim();
+            string sdt = txtSDT.Text.Trim();
             string email = txtEmail.Text.Trim();
+            string username = txtUsername.Text.Trim();
             bool ok = true;
 
+            // --- Thông tin khách hàng ---
+            if (string.IsNullOrWhiteSpace(hoTen) || hoTen.Length > 50)
+            {
+                errors.SetError(txtHoTen, "Họ tên không rỗng, tối đa 50 ký tự.");
+                ok = false;
+            }
+            if (!Validator.CccdHopLe(cccd))
+            {
+                errors.SetError(txtCCCD, "CCCD gồm 9–12 chữ số.");
+                ok = false;
+            }
+            if (!rdoNam.Checked && !rdoNu.Checked)
+            {
+                errors.SetError(grpGioiTinh, "Chọn giới tính.");
+                ok = false;
+            }
+            if (sdt.Length > 0 && !Validator.SdtHopLe(sdt))
+            {
+                errors.SetError(txtSDT, "Số điện thoại gồm 9–15 chữ số.");
+                ok = false;
+            }
+            if (email.Length > 0 && !Validator.EmailHopLe(email))
+            {
+                errors.SetError(txtEmail, "Email sai định dạng.");
+                ok = false;
+            }
+
+            // --- Tài khoản đăng nhập ---
             if (!Validator.UsernameHopLe(username))
             {
                 errors.SetError(txtUsername,
@@ -88,49 +126,58 @@ namespace QuanLyNganHang.Forms
                 errors.SetError(txtNhapLai, "Nhập lại mật khẩu không khớp.");
                 ok = false;
             }
-            if (string.IsNullOrWhiteSpace(txtHoTen.Text) || txtHoTen.Text.Length > 50)
+
+            // --- Tài khoản ngân hàng ---
+            decimal soDu;
+            if (!TryDocSoDu(out soDu))
             {
-                errors.SetError(txtHoTen, "Họ tên không rỗng, tối đa 50 ký tự.");
+                errors.SetError(txtSoDu, "Số dư ban đầu phải là số nguyên không âm.");
                 ok = false;
             }
-            if (!rdoNam.Checked && !rdoNu.Checked)
-            {
-                errors.SetError(grpGioiTinh, "Chọn giới tính.");
-                ok = false;
-            }
-            if (!Validator.EmailHopLe(email))
-            {
-                errors.SetError(txtEmail, "Email sai định dạng.");
-                ok = false;
-            }
+
             if (!ok)
                 return;
 
             try
             {
-                if (dal.TrungUsername(username))
+                if (khDal.TrungCccd(cccd))
+                {
+                    errors.SetError(txtCCCD, "CCCD đã tồn tại.");
+                    return;
+                }
+                if (tkDal.TrungUsername(username))
                 {
                     errors.SetError(txtUsername, "Tên đăng nhập đã tồn tại.");
                     return;
                 }
-                if (dal.TrungEmail(email))
+                if (email.Length > 0 && tkDal.TrungEmail(email))
                 {
                     errors.SetError(txtEmail, "Email đã tồn tại.");
                     return;
                 }
 
-                var tk = new TaiKhoan
+                var kh = new KhachHang
                 {
-                    Username = username,
-                    HoTen = txtHoTen.Text,
+                    HoTen = hoTen,
+                    CCCD = cccd,
+                    NgaySinh = dtpNgaySinh.Value.Date,
                     GioiTinh = rdoNam.Checked,
-                    Email = email
+                    SDT = sdt.Length == 0 ? null : sdt,
+                    DiaChi = txtDiaChi.Text.Trim().Length == 0 ? null : txtDiaChi.Text.Trim(),
+                    Email = email.Length == 0 ? null : email
                 };
 
-                string ma = dal.ThemTaiKhoan(tk, txtPassword.Text);
-                UsernameMoi = username;
+                LoaiTaiKhoan loai = cboLoaiTK.SelectedIndex == 1
+                    ? LoaiTaiKhoan.TietKiem : LoaiTaiKhoan.ThanhToan;
 
-                MessageBox.Show("Đăng ký thành công – mã " + ma + ".",
+                var kq = khDal.DangKyKhachHang(kh, username, txtPassword.Text, loai, soDu);
+
+                MessageBox.Show(
+                    "Đăng ký khách hàng thành công!\n\n"
+                    + "Mã khách hàng: " + kq.MaKhachHang + "\n"
+                    + "Tài khoản đăng nhập: " + username + " (mã " + kq.MaTaiKhoan + ")\n"
+                    + "Số tài khoản ngân hàng: " + kq.SoTaiKhoanNganHang + "\n"
+                    + "Số dư ban đầu: " + Ui.Money(soDu),
                     "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 DialogResult = DialogResult.OK;
@@ -140,12 +187,23 @@ namespace QuanLyNganHang.Forms
             {
                 if (ex.Number == 2627 || ex.Number == 2601)
                 {
-                    errors.SetError(txtUsername, "Tên đăng nhập hoặc email đã tồn tại.");
+                    MessageBox.Show("Dữ liệu bị trùng (tên đăng nhập, email hoặc CCCD đã tồn tại).",
+                        "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 MessageBox.Show(DatabaseHelper.MoTaLoi(ex), "Lỗi",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        /// <summary>Doc so du ban dau: bo dau phan cach, chi chap nhan so nguyen khong am.</summary>
+        private bool TryDocSoDu(out decimal soDu)
+        {
+            soDu = 0m;
+            string raw = new string((txtSoDu.Text ?? "").Where(char.IsDigit).ToArray());
+            if (txtSoDu.Text != null && txtSoDu.Text.Trim().Length == 0)
+                return true; // để trống = 0
+            return decimal.TryParse(raw, out soDu) && soDu >= 0;
         }
     }
 }

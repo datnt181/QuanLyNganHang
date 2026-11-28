@@ -60,5 +60,21 @@ namespace QuanLyNganHang.Helpers
             int cham = tenMien.IndexOf('.');
             return cham > 0 && cham < tenMien.Length - 1;
         }
+
+        /// <summary>CCCD/CMND: chi chu so, do dai 9–12.</summary>
+        public static bool CccdHopLe(string cccd)
+        {
+            return cccd != null
+                && cccd.Length >= 9 && cccd.Length <= 12
+                && cccd.All(char.IsDigit);
+        }
+
+        /// <summary>So dien thoai: chi chu so, do dai 9–15.</summary>
+        public static bool SdtHopLe(string sdt)
+        {
+            return sdt != null
+                && sdt.Length >= 9 && sdt.Length <= 15
+                && sdt.All(char.IsDigit);
+        }
     }
 }

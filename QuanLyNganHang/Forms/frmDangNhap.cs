@@ -109,20 +109,5 @@ namespace QuanLyNganHang.Forms
                 btnLogin.Enabled = true;
             }
         }
-
-        private void lnkDangKy_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            using (var dk = new frmDangKy())
-            {
-                if (dk.ShowDialog(this) == DialogResult.OK)
-                {
-                    txtUser.Text = dk.UsernameMoi;
-                    txtPassword.Clear();
-                    txtPassword.Focus();
-                    lblMessage.ForeColor = System.Drawing.Color.SeaGreen;
-                    lblMessage.Text = "Đăng ký thành công. Mời đăng nhập.";
-                }
-            }
-        }
     }
 }

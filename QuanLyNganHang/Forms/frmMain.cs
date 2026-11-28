@@ -26,10 +26,17 @@ namespace QuanLyNganHang.Forms
             lblUser.Text = taiKhoan.Username + " (" + taiKhoan.VaiTro + ")";
             lblDb.Text = "CSDL: " + DatabaseHelper.TenCSDL;
 
-            lblWelcome.Text = "Xin chào, " + hoTen;
-            lblInfo.Text = "Vai trò: " + taiKhoan.VaiTro
+            // Admin chào theo vai trò; nhân viên/khách chào theo họ tên.
+            lblWelcome.Text = taiKhoan.LaAdmin
+                ? "Xin chào: Admin"
+                : "Xin chào, " + hoTen;
+
+            lblHint.Text = "Vai trò: " + taiKhoan.VaiTro
                 + "     •     Tài khoản: " + taiKhoan.Username
                 + "     •     Mã TK: " + taiKhoan.MaTaiKhoan;
+
+            // Chỉ Admin/Nhân viên mới được đăng ký khách hàng mới.
+            mnuDangKyKH.Visible = !taiKhoan.LaKhachHang;
         }
 
         protected override void OnLoad(EventArgs e)
@@ -65,6 +72,14 @@ namespace QuanLyNganHang.Forms
         }
 
         private void mnuThoat_Click(object sender, EventArgs e) { Close(); }
+
+        private void mnuDangKyKH_Click(object sender, EventArgs e)
+        {
+            using (var dk = new frmDangKy())
+            {
+                dk.ShowDialog(this);
+            }
+        }
 
         private void mnuDangXuat_Click(object sender, EventArgs e)
         {

@@ -39,10 +39,13 @@
     <Compile Include="Program.cs" />
     <Compile Include="Entities\Enums.cs" />
     <Compile Include="Entities\TaiKhoan.cs" />
+    <Compile Include="Entities\KhachHang.cs" />
+    <Compile Include="Entities\TaiKhoanNganHang.cs" />
     <Compile Include="Helpers\MatKhauHelper.cs" />
     <Compile Include="Helpers\Validator.cs" />
     <Compile Include="DAL\DatabaseHelper.cs" />
     <Compile Include="DAL\TaiKhoanDAL.cs" />
+    <Compile Include="DAL\KhachHangDAL.cs" />
     <Compile Include="Forms\Ui.cs" />
     <Compile Include="Forms\frmDangNhap.cs">
       <SubType>Form</SubType>
