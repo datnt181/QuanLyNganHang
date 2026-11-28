@@ -51,7 +51,7 @@ namespace QuanLyNganHang.Forms
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(420, 34);
             this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "QUẢN LÝ THƯ VIỆN";
+            this.lblTitle.Text = "QUẢN LÝ NGÂN HÀNG";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lblUser

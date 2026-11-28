@@ -80,7 +80,7 @@ namespace QuanLyNganHang.Forms
             this.grpThongTin.Size = new System.Drawing.Size(428, 335);
             this.grpThongTin.TabIndex = 0;
             this.grpThongTin.TabStop = false;
-            this.grpThongTin.Text = "Thông tin tài khoản (vai trò Nhân viên)";
+            this.grpThongTin.Text = "Thông tin tài khoản";
             // 
             // lblUser
             // 
