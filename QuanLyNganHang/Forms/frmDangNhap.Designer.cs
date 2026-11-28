@@ -167,7 +167,7 @@ namespace QuanLyNganHang.Forms
             this.MinimizeBox = false;
             this.Name = "frmDangNhap";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Đăng nhập - Thư viện mini";
+            this.Text = "Đăng nhập";
             this.Load += new System.EventHandler(this.frmDangNhap_Load);
             this.Shown += new System.EventHandler(this.frmDangNhap_Shown);
             ((System.ComponentModel.ISupportInitialize)(this.errors)).EndInit();
