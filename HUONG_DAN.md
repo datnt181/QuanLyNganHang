@@ -1,19 +1,17 @@
 # QUẢN LÝ NGÂN HÀNG (SQL Server + ADO.NET) — Phần khung
 
-Ứng dụng C# Windows Forms, .NET Framework 4.8, giao diện MDI. Đây là **phần khung**
-của dự án *Quản lý ngân hàng*: chỉ gồm **đăng nhập**, **đăng ký** và **màn hình chính**.
-Các nghiệp vụ ngân hàng sẽ được bổ sung sau (xem mục 4). Dữ liệu tài khoản lưu trong
+Ứng dụng C# Windows Forms trên .NET Framework 4.8, gồm đăng nhập, đăng ký, màn hình chính và các màn hình quản lý khách hàng, tài khoản ngân hàng. Các nghiệp vụ ngân hàng khác có thể bổ sung sau (xem mục 4). Dữ liệu tài khoản lưu trong
 SQL Server (CSDL `QL_NganHang`) và truy cập bằng ADO.NET.
 
 ## 1. Chuẩn bị và chạy
 
 1. Mở **SQL Server Management Studio (SSMS)**, mở `Database/QL_NganHang.sql` và chạy
-   (F5). Script tự xóa rồi tạo lại CSDL nên chạy được nhiều lần liên tiếp.
+   (F5). Script tạo CSDL nếu chưa có, bổ sung bảng/thủ tục còn thiếu và giữ nguyên dữ liệu hiện có.
 2. Mở `QuanLyNganHang.sln` bằng **Visual Studio 2022** (workload *.NET desktop
    development* + *.NET Framework 4.8 targeting pack*).
 3. Kiểm tra chuỗi kết nối `QLConn` trong `QuanLyNganHang/App.config`. Mặc định trỏ tới
-   `DESKTOP-2KVRLE9\SQLEXPRESS` dùng Windows Authentication. Sửa `Data Source`
-   cho đúng tên SQL Server của máy (ví dụ `(localdb)\MSSQLLocalDB` hoặc `.\SQLEXPRESS`).
+   `(localdb)\MSSQLLocalDB` dùng Windows Authentication. Nếu dùng SQL Server khác,
+   sửa `Data Source` cho đúng tên instance trong máy.
 4. Nhấn **F5**. Nếu kết nối CSDL lỗi, chương trình báo lý do và thoát.
 5. Đăng nhập bằng tài khoản mẫu bên dưới.
 
@@ -34,19 +32,20 @@ lệnh tham số hóa.
 | Helpers | `Helpers/MatKhauHelper.cs` | Băm SHA-256 khớp `HASHBYTES('SHA2_256', ..., 2)` |
 | Helpers | `Helpers/Validator.cs` | Chuẩn hóa tên, kiểm tra username/mật khẩu/email |
 | DAL | `DAL/DatabaseHelper.cs` | `GetConnection`, `ExecuteNonQuery/Scalar`, `GetDataTable`, dịch `SqlException` sang tiếng Việt |
-| DAL | `DAL/TaiKhoanDAL.cs` | Câu SQL tài khoản; truyền giá trị qua `SqlParameter` (không nối chuỗi) |
-| Forms | `Forms/frmDangNhap.cs`, `frmDangKy.cs`, `frmMain.cs`, `Ui.cs` | Giao diện; **không chứa câu SQL nào** |
+| DAL | `DAL/TaiKhoanDAL.cs`, `QLKH&TKNH/DAL/TKNH.cs` | Truy vấn dữ liệu bằng tham số hoặc stored procedure |
+| Forms | `Forms/frmDangNhap.cs`, `frmDangKy.cs`, `frmMain.cs`, `Ui.cs` | Giao diện đăng nhập, đăng ký, màn hình chính |
 
-Chuỗi kết nối chỉ nằm trong `App.config` (không viết cứng trong mã). Mọi
+Chuỗi kết nối nằm trong `App.config` (không viết cứng trong mã). Mọi
 `SqlConnection`, `SqlCommand`, `SqlDataAdapter` đặt trong khối `using`.
 
 ## 3. Chức năng hiện có
 
-- **CSDL:** `Database/QL_NganHang.sql` tạo bảng `TaiKhoan` với ràng buộc đặt tên rõ
-  (`PK_TaiKhoan`, `UQ_TaiKhoan_Username`, `CK_TaiKhoan_Email`, …) và 2 tài khoản mẫu.
+- **CSDL:** `Database/QL_NganHang.sql` tạo/cập nhật bảng và các stored procedure tài khoản ngân hàng; script không xóa CSDL. Bảng `TaiKhoan` có ràng buộc đặt tên rõ
+  (`PK_TaiKhoan`, `UQ_TaiKhoan_Username`, `CK_TaiKhoan_Email`, …) và dữ liệu mẫu đăng nhập.
 - **ADO.NET:** `App.config` (QLConn, Windows Auth) + tầng DAL tham số hóa.
 - **Đăng nhập:** tham số hóa, khóa 30 giây sau 3 lần sai.
 - **Đăng ký:** tự sinh mã `TKxxx`, kiểm tra trùng username/email, vai trò luôn `NhanVien`.
+- **Quản lý khách hàng và tài khoản ngân hàng:** danh sách, thêm/sửa, khóa/mở khóa; danh sách tự tải khi mở màn hình.
 - **Màn hình chính (MDI):** MenuStrip (Hệ thống, Cửa sổ, Trợ giúp), StatusStrip
   (người dùng, tên CSDL, đồng hồ). Sẵn sàng mở các form nghiệp vụ dạng MDI child.
 
@@ -56,7 +55,7 @@ Các nghiệp vụ ngân hàng nên phát triển tiếp (gắn vào MenuStrip c
 form MDI child, mỗi nhóm thêm bảng CSDL + lớp DAL tương ứng):
 
 **Danh mục**
-- Quản lý **khách hàng** (CMND/CCCD, họ tên, ngày sinh, địa chỉ, SĐT).
+- Quản lý **khách hàng** (đã có màn hình cơ bản; có thể bổ sung lọc, phân trang, lịch sử).
 - Quản lý **nhân viên** và **chi nhánh / phòng giao dịch**.
 - Danh mục **loại tài khoản / sản phẩm** (thanh toán, tiết kiệm, vay).
 
