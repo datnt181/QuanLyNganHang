@@ -1,0 +1,251 @@
+namespace QuanLyNganHang.Forms
+{
+    partial class frmMain
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        private System.Windows.Forms.MenuStrip menuStrip;
+        private System.Windows.Forms.ToolStripMenuItem mnuHeThong;
+        private System.Windows.Forms.ToolStripMenuItem mnuDangKyKH;
+        private System.Windows.Forms.ToolStripSeparator mnuSep1;
+        private System.Windows.Forms.ToolStripMenuItem mnuDangXuat;
+        private System.Windows.Forms.ToolStripMenuItem mnuThoat;
+        private System.Windows.Forms.ToolStripMenuItem mnuTroGiup;
+        private System.Windows.Forms.ToolStripMenuItem mnuGioiThieu;
+        private System.Windows.Forms.StatusStrip statusStrip;
+        private System.Windows.Forms.ToolStripStatusLabel lblUser;
+        private System.Windows.Forms.ToolStripStatusLabel lblSpring;
+        private System.Windows.Forms.ToolStripStatusLabel lblDb;
+        private System.Windows.Forms.ToolStripStatusLabel lblClock;
+        private System.Windows.Forms.Panel pnlHeader;
+        private System.Windows.Forms.Label lblWelcome;
+        private System.Windows.Forms.Label lblHint;
+        private System.Windows.Forms.Timer clock;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && components != null)
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        private void InitializeComponent()
+        {
+            this.components = new System.ComponentModel.Container();
+            this.menuStrip = new System.Windows.Forms.MenuStrip();
+            this.mnuHeThong = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuDangKyKH = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuSep1 = new System.Windows.Forms.ToolStripSeparator();
+            this.mnuDangXuat = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuThoat = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuTroGiup = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuGioiThieu = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuQuanLyKH = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuQuanLyTKNH = new System.Windows.Forms.ToolStripMenuItem();
+            this.statusStrip = new System.Windows.Forms.StatusStrip();
+            this.lblUser = new System.Windows.Forms.ToolStripStatusLabel();
+            this.lblSpring = new System.Windows.Forms.ToolStripStatusLabel();
+            this.lblDb = new System.Windows.Forms.ToolStripStatusLabel();
+            this.lblClock = new System.Windows.Forms.ToolStripStatusLabel();
+            this.pnlHeader = new System.Windows.Forms.Panel();
+            this.lblWelcome = new System.Windows.Forms.Label();
+            this.lblHint = new System.Windows.Forms.Label();
+            this.clock = new System.Windows.Forms.Timer(this.components);
+            this.menuStrip.SuspendLayout();
+            this.statusStrip.SuspendLayout();
+            this.pnlHeader.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // menuStrip
+            // 
+            this.menuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.menuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mnuHeThong,
+            this.mnuQuanLyKH,
+            this.mnuQuanLyTKNH,
+            this.mnuTroGiup});
+            this.menuStrip.Location = new System.Drawing.Point(0, 0);
+            this.menuStrip.Name = "menuStrip";
+            this.menuStrip.Size = new System.Drawing.Size(1082, 30);
+            this.menuStrip.TabIndex = 0;
+            // 
+            // mnuHeThong
+            // 
+            this.mnuHeThong.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mnuDangKyKH,
+            this.mnuSep1,
+            this.mnuDangXuat,
+            this.mnuThoat});
+            this.mnuHeThong.Name = "mnuHeThong";
+            this.mnuHeThong.Size = new System.Drawing.Size(85, 24);
+            this.mnuHeThong.Text = "Hệ thống";
+            this.mnuHeThong.Click += new System.EventHandler(this.mnuHeThong_Click);
+            // 
+            // mnuDangKyKH
+            // 
+            this.mnuDangKyKH.Name = "mnuDangKyKH";
+            this.mnuDangKyKH.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.N)));
+            this.mnuDangKyKH.Size = new System.Drawing.Size(308, 26);
+            this.mnuDangKyKH.Text = "Đăng ký &khách hàng mới";
+            this.mnuDangKyKH.Click += new System.EventHandler(this.mnuDangKyKH_Click);
+            // 
+            // mnuSep1
+            // 
+            this.mnuSep1.Name = "mnuSep1";
+            this.mnuSep1.Size = new System.Drawing.Size(305, 6);
+            // 
+            // mnuDangXuat
+            // 
+            this.mnuDangXuat.Name = "mnuDangXuat";
+            this.mnuDangXuat.Size = new System.Drawing.Size(308, 26);
+            this.mnuDangXuat.Text = "Đăng &xuất";
+            this.mnuDangXuat.Click += new System.EventHandler(this.mnuDangXuat_Click);
+            // 
+            // mnuThoat
+            // 
+            this.mnuThoat.Name = "mnuThoat";
+            this.mnuThoat.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Q)));
+            this.mnuThoat.Size = new System.Drawing.Size(308, 26);
+            this.mnuThoat.Text = "&Thoát";
+            this.mnuThoat.Click += new System.EventHandler(this.mnuThoat_Click);
+            // 
+            // mnuTroGiup
+            // 
+            this.mnuTroGiup.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mnuGioiThieu});
+            this.mnuTroGiup.Name = "mnuTroGiup";
+            this.mnuTroGiup.Size = new System.Drawing.Size(78, 24);
+            this.mnuTroGiup.Text = "&Trợ giúp";
+            // 
+            // mnuGioiThieu
+            // 
+            this.mnuGioiThieu.Name = "mnuGioiThieu";
+            this.mnuGioiThieu.Size = new System.Drawing.Size(224, 26);
+            this.mnuGioiThieu.Text = "&Giới thiệu";
+            this.mnuGioiThieu.Click += new System.EventHandler(this.mnuGioiThieu_Click);
+            // 
+            // mnuQuanLyKH
+            // 
+            this.mnuQuanLyKH.Name = "mnuQuanLyKH";
+            this.mnuQuanLyKH.Size = new System.Drawing.Size(152, 24);
+            this.mnuQuanLyKH.Text = "Quản lý khách hàng";
+            this.mnuQuanLyKH.Click += new System.EventHandler(this.mnuQuanLyKH_Click);
+            // 
+            // mnuQuanLyTKNH
+            // 
+            this.mnuQuanLyTKNH.Name = "mnuQuanLyTKNH";
+            this.mnuQuanLyTKNH.Size = new System.Drawing.Size(223, 24);
+            this.mnuQuanLyTKNH.Text = "Quản Lý Tài Khoản Ngân Hàng";
+            this.mnuQuanLyTKNH.Click += new System.EventHandler(this.mnuQuanLyTKNH_Click);
+            // 
+            // statusStrip
+            // 
+            this.statusStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.lblUser,
+            this.lblSpring,
+            this.lblDb,
+            this.lblClock});
+            this.statusStrip.Location = new System.Drawing.Point(0, 623);
+            this.statusStrip.Name = "statusStrip";
+            this.statusStrip.Size = new System.Drawing.Size(1082, 30);
+            this.statusStrip.TabIndex = 2;
+            // 
+            // lblUser
+            // 
+            this.lblUser.Name = "lblUser";
+            this.lblUser.Size = new System.Drawing.Size(89, 24);
+            this.lblUser.Text = "Người dùng";
+            // 
+            // lblSpring
+            // 
+            this.lblSpring.Name = "lblSpring";
+            this.lblSpring.Size = new System.Drawing.Size(883, 24);
+            this.lblSpring.Spring = true;
+            // 
+            // lblDb
+            // 
+            this.lblDb.BorderSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.Left;
+            this.lblDb.Name = "lblDb";
+            this.lblDb.Size = new System.Drawing.Size(48, 24);
+            this.lblDb.Text = "CSDL";
+            // 
+            // lblClock
+            // 
+            this.lblClock.BorderSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.Left;
+            this.lblClock.Name = "lblClock";
+            this.lblClock.Size = new System.Drawing.Size(47, 24);
+            this.lblClock.Text = "clock";
+            // 
+            // pnlHeader
+            // 
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(90)))), ((int)(((byte)(158)))));
+            this.pnlHeader.Controls.Add(this.lblWelcome);
+            this.pnlHeader.Controls.Add(this.lblHint);
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeader.Location = new System.Drawing.Point(0, 30);
+            this.pnlHeader.Name = "pnlHeader";
+            this.pnlHeader.Padding = new System.Windows.Forms.Padding(28, 20, 28, 20);
+            this.pnlHeader.Size = new System.Drawing.Size(1082, 150);
+            this.pnlHeader.TabIndex = 3;
+            // 
+            // lblWelcome
+            // 
+            this.lblWelcome.AutoSize = true;
+            this.lblWelcome.BackColor = System.Drawing.Color.Transparent;
+            this.lblWelcome.Font = new System.Drawing.Font("Times New Roman", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblWelcome.ForeColor = System.Drawing.Color.White;
+            this.lblWelcome.Location = new System.Drawing.Point(24, 20);
+            this.lblWelcome.Name = "lblWelcome";
+            this.lblWelcome.Size = new System.Drawing.Size(386, 39);
+            this.lblWelcome.TabIndex = 0;
+            this.lblWelcome.Text = "QUẢN LÝ NGÂN HÀNG";
+            this.lblWelcome.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lblHint
+            // 
+            this.lblHint.AutoSize = true;
+            this.lblHint.BackColor = System.Drawing.Color.Transparent;
+            this.lblHint.Font = new System.Drawing.Font("Times New Roman", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblHint.ForeColor = System.Drawing.Color.Gainsboro;
+            this.lblHint.Location = new System.Drawing.Point(26, 104);
+            this.lblHint.Name = "lblHint";
+            this.lblHint.Size = new System.Drawing.Size(75, 19);
+            this.lblHint.TabIndex = 2;
+            this.lblHint.Text = "thong bao";
+            // 
+            // clock
+            // 
+            this.clock.Interval = 1000;
+            this.clock.Tick += new System.EventHandler(this.clock_Tick);
+            // 
+            // frmMain
+            // 
+            this.ClientSize = new System.Drawing.Size(1082, 653);
+            this.Controls.Add(this.pnlHeader);
+            this.Controls.Add(this.menuStrip);
+            this.Controls.Add(this.statusStrip);
+            this.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.IsMdiContainer = true;
+            this.MainMenuStrip = this.menuStrip;
+            this.MinimumSize = new System.Drawing.Size(1000, 680);
+            this.Name = "frmMain";
+            this.Text = "Quản lý ngân hàng";
+            this.Load += new System.EventHandler(this.frmMain_Load);
+            this.menuStrip.ResumeLayout(false);
+            this.menuStrip.PerformLayout();
+            this.statusStrip.ResumeLayout(false);
+            this.statusStrip.PerformLayout();
+            this.pnlHeader.ResumeLayout(false);
+            this.pnlHeader.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        private System.Windows.Forms.ToolStripMenuItem mnuQuanLyKH;
+        private System.Windows.Forms.ToolStripMenuItem mnuQuanLyTKNH;
+    }
+}
