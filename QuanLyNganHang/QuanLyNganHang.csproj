@@ -34,6 +34,7 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
@@ -65,6 +66,31 @@
     <Compile Include="Forms\frmMain.Designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="QLKH&amp;TKNH\DAL\TKNH.cs" />
+    <Compile Include="QLKH&amp;TKNH\Forms\frmMoTaiKhoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QLKH&amp;TKNH\Forms\frmMoTaiKhoan.Designer.cs">
+      <DependentUpon>frmMoTaiKhoan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="QLKH&amp;TKNH\Forms\frmQuanLyTKNH.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QLKH&amp;TKNH\Forms\frmQuanLyTKNH.Designer.cs">
+      <DependentUpon>frmQuanLyTKNH.cs</DependentUpon>
+    </Compile>
+    <Compile Include="QLKH&amp;TKNH\Forms\frmThemKhachHang.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QLKH&amp;TKNH\Forms\frmThemKhachHang.Designer.cs">
+      <DependentUpon>frmThemKhachHang.cs</DependentUpon>
+    </Compile>
+    <Compile Include="QLKH&amp;TKNH\Forms\frmQuanLyKH.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QLKH&amp;TKNH\Forms\QuanLyKH.Designer.cs">
+      <DependentUpon>frmQuanLyKH.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Forms\frmDangNhap.resx">
@@ -76,9 +102,24 @@
     <EmbeddedResource Include="Forms\frmMain.resx">
       <DependentUpon>frmMain.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="QLKH&amp;TKNH\Forms\frmQuanLyKH.resx">
+      <DependentUpon>frmQuanLyKH.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="QLKH&amp;TKNH\Forms\frmQuanLyTKNH.resx">
+      <DependentUpon>frmQuanLyTKNH.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="QLKH&amp;TKNH\Forms\frmThemKhachHang.resx">
+      <DependentUpon>frmThemKhachHang.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="QLKH&amp;TKNH\Forms\frmMoTaiKhoan.resx">
+      <DependentUpon>frmMoTaiKhoan.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="QLKH&amp;TKNH\Models\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
