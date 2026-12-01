@@ -37,6 +37,32 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DAL\GiaoDichDAL.cs" />
+    <Compile Include="Entities\Giaodich.cs" />
+    <Compile Include="Forms\frmChuyenKhoan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmChuyenKhoan.Designer.cs">
+      <DependentUpon>frmChuyenKhoan.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmLichSuGiaoDich.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmLichSuGiaoDich.Designer.cs">
+      <DependentUpon>frmLichSuGiaoDich.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmNapTien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmNapTien.Designer.cs">
+      <DependentUpon>frmNapTien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmRutTien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRutTien.Designer.cs">
+      <DependentUpon>frmRutTien.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Entities\Enums.cs" />
     <Compile Include="Entities\TaiKhoan.cs" />
@@ -101,6 +127,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmMain.resx">
       <DependentUpon>frmMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmNapTien.resx">
+      <DependentUpon>frmNapTien.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="QLKH&amp;TKNH\Forms\frmQuanLyKH.resx">
       <DependentUpon>frmQuanLyKH.cs</DependentUpon>

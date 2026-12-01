@@ -130,5 +130,29 @@ namespace QuanLyNganHang.Forms
                 frm.ShowDialog(this);
             }
         }
+
+        private void nạpTiềnToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmNapTien f = new frmNapTien();
+            f.ShowDialog();
+        }
+
+        private void rútTiềnToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmRutTien f = new frmRutTien();
+            f.ShowDialog();
+        }
+
+        private void chuyểnKhoảnToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmChuyenKhoan f = new frmChuyenKhoan();
+            f.ShowDialog();
+        }
+
+        private void lịchSửGiaoDịchToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmLichSuGiaoDich f = new frmLichSuGiaoDich();
+            f.ShowDialog();
+        }
     }
 }

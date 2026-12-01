@@ -21,5 +21,22 @@ namespace QuanLyNganHang.Forms
             MessageBox.Show(ex.Message, "Thông báo",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
+        public static void Warn(string noiDung)
+        {
+            MessageBox.Show(noiDung, "Thông báo",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        public static void Info(string noiDung)
+        {
+            MessageBox.Show(noiDung, "Thông báo",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        public static bool Confirm(string noiDung)
+        {
+            return MessageBox.Show(noiDung, "Xác nhận",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
+        }
     }
 }

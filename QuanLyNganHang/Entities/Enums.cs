@@ -12,6 +12,17 @@ namespace QuanLyNganHang.Entities
     public enum LoaiTaiKhoan
     {
         ThanhToan,
-        TietKiem
+        TietKiem,
+        Nap,
+        Rut,
+        ChuyenDi,
+        ChuyenDen
     }
+}
+public enum LoaiGiaoDich
+{
+    Nap,
+    Rut,
+    ChuyenDi,
+    ChuyenDen
 }

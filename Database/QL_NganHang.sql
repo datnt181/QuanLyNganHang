@@ -75,6 +75,36 @@ BEGIN
     );
 END;
 GO
+/* ------------------------------------------------------------
+   Bang GiaoDich - lich su giao dich (nap, rut, chuyen khoan).
+   Loai: Nap / Rut / ChuyenDi / ChuyenDen.
+   SoDuSau: so du cua SoTaiKhoan ngay sau khi giao dich thanh cong.
+   ------------------------------------------------------------ */
+CREATE TABLE GiaoDich
+(
+    MaGD       INT IDENTITY(1,1) NOT NULL,
+    SoTaiKhoan VARCHAR(20)       NOT NULL,
+    Loai       VARCHAR(10)       NOT NULL,
+    SoTien     DECIMAL(18,2)     NOT NULL,
+    SoDuSau    DECIMAL(18,2)     NOT NULL,
+    ThoiGian   DATETIME          NOT NULL
+        CONSTRAINT DF_GiaoDich_ThoiGian DEFAULT GETDATE(),
+    GhiChu     NVARCHAR(255)     NULL,
+
+    CONSTRAINT PK_GiaoDich PRIMARY KEY (MaGD),
+    CONSTRAINT FK_GiaoDich_TKNH
+        FOREIGN KEY (SoTaiKhoan) REFERENCES TaiKhoanNganHang(SoTaiKhoan),
+
+    CONSTRAINT CK_GiaoDich_Loai
+        CHECK (Loai IN ('Nap', 'Rut', 'ChuyenDi', 'ChuyenDen')),
+    CONSTRAINT CK_GiaoDich_SoTien CHECK (SoTien > 0),
+    CONSTRAINT CK_GiaoDich_SoDuSau CHECK (SoDuSau >= 0)
+);
+GO
+
+CREATE INDEX IX_GiaoDich_TK_ThoiGian
+    ON GiaoDich (SoTaiKhoan, ThoiGian DESC);
+GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_TKNH_KhachHang_NgayMo' AND object_id = OBJECT_ID(N'dbo.TaiKhoanNganHang'))
     CREATE INDEX IX_TKNH_KhachHang_NgayMo ON dbo.TaiKhoanNganHang (MaKhachHang, NgayMo DESC);
 GO
@@ -143,3 +173,4 @@ GO
 select * from khachhang;
 select * from taikhoan;
 select * from taikhoannganhang;
+SELECT * FROM GiaoDich;
