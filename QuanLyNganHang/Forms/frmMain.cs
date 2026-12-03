@@ -19,25 +19,7 @@ namespace QuanLyNganHang.Forms
         public frmMain(TaiKhoan taiKhoan) : this()
         {
             this.taiKhoan = taiKhoan;
-
-            ToolStripMenuItem mnuDoiMatKhau = new ToolStripMenuItem("Đổi mật khẩu");
-            mnuDoiMatKhau.Click += mnuDoiMatKhau_Click;
-            mnuHeThong.DropDownItems.Add(new ToolStripSeparator());
-            mnuHeThong.DropDownItems.Add(mnuDoiMatKhau);
-
-            ToolStripMenuItem mnuQuanTri = new ToolStripMenuItem("Quản trị");
-            ToolStripMenuItem mnuQuanLyNguoiDung = new ToolStripMenuItem("Quản lý người dùng");
-            ToolStripMenuItem mnuBaoCao = new ToolStripMenuItem("Báo cáo hệ thống");
-            mnuQuanLyNguoiDung.Click += mnuQuanLyNguoiDung_Click;
-            mnuBaoCao.Click += mnuBaoCao_Click;
-            mnuQuanTri.DropDownItems.Add(mnuQuanLyNguoiDung);
-            mnuQuanTri.DropDownItems.Add(mnuBaoCao);
             mnuQuanTri.Visible = taiKhoan.LaAdmin;
-            menuStrip.Items.Add(mnuQuanTri);
-
-            ToolStripMenuItem mnuSaoKe = new ToolStripMenuItem("Sao kê tài khoản");
-            mnuSaoKe.Click += mnuSaoKe_Click;
-            menuStrip.Items.Add(mnuSaoKe);
 
             string hoTen = string.IsNullOrWhiteSpace(taiKhoan.HoTen)
                 ? taiKhoan.Username : taiKhoan.HoTen;
@@ -138,11 +120,14 @@ namespace QuanLyNganHang.Forms
 
         private void mnuGioiThieu_Click(object sender, EventArgs e)
         {
+            string hoTen = string.IsNullOrWhiteSpace(taiKhoan.HoTen)
+                ? taiKhoan.Username : taiKhoan.HoTen;
+
             MessageBox.Show(
                 "QUẢN LÝ NGÂN HÀNG\nWindows Forms • MDI • SQL Server (ADO.NET)\n\n"
-                + "Phần khung: đăng nhập, đăng ký và màn hình chính.\n"
-                + "Các nghiệp vụ ngân hàng sẽ được bổ sung sau.\n\n"
-                + "Người dùng: " + taiKhoan.HoTen + " (" + taiKhoan.VaiTro + ")",
+                + "Nghiệp vụ: nạp tiền, rút tiền, chuyển khoản, lịch sử giao dịch,\n"
+                + "quản lý khách hàng/tài khoản, báo cáo và sao kê.\n\n"
+                + "Người dùng: " + hoTen + " (" + taiKhoan.VaiTro + ")",
                 "Giới thiệu", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
@@ -176,26 +161,26 @@ namespace QuanLyNganHang.Forms
 
         private void nạpTiềnToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmNapTien f = new frmNapTien();
-            f.ShowDialog();
+            using (var f = new frmNapTien(taiKhoan))
+                f.ShowDialog(this);
         }
 
         private void rútTiềnToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmRutTien f = new frmRutTien();
-            f.ShowDialog();
+            using (var f = new frmRutTien(taiKhoan))
+                f.ShowDialog(this);
         }
 
         private void chuyểnKhoảnToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmChuyenKhoan f = new frmChuyenKhoan();
-            f.ShowDialog();
+            using (var f = new frmChuyenKhoan(taiKhoan))
+                f.ShowDialog(this);
         }
 
         private void lịchSửGiaoDịchToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmLichSuGiaoDich f = new frmLichSuGiaoDich();
-            f.ShowDialog();
+            using (var f = new frmLichSuGiaoDich(taiKhoan))
+                f.ShowDialog(this);
         }
     }
 }
