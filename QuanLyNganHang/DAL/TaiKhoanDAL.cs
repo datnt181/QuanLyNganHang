@@ -51,8 +51,12 @@ namespace QuanLyNganHang.DAL
         /// <summary>Danh sách tài khoản quản trị và nhân viên, không bao gồm khách hàng.</summary>
         public DataTable LayDanhSachNhanVien()
         {
+            // GioiTinh ep ve INT (0/1) thay vi BIT: tranh DataGridView tu sinh cot
+            // checkbox (gan chuoi "Nam"/"Nu" vao o checkbox se gay loi DataGridView).
+            // Convert.ToBoolean(0/1) van hoat dong khi sua hoac dinh dang hien thi.
             const string sql = @"
-                SELECT MaTaiKhoan, Username, HoTen, GioiTinh, Email, VaiTro, NgayTao
+                SELECT MaTaiKhoan, Username, HoTen,
+                       CAST(GioiTinh AS INT) AS GioiTinh, Email, VaiTro, NgayTao
                 FROM dbo.TaiKhoan
                 WHERE VaiTro IN ('Admin', 'NhanVien')
                 ORDER BY CASE VaiTro WHEN 'Admin' THEN 0 ELSE 1 END, HoTen, Username";
